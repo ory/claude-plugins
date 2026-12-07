@@ -62,6 +62,7 @@ Installing the plugin drops the full Ory playbook catalog into Claude Code. **Sk
 | `/ory-agent-plugin:local-up` | Starts a local Ory (Identities, OAuth2, Permissions) in Docker and seeds a test user — it prints the email + password to sign in with |
 | `/ory-agent-plugin:local-down` | Stops it, keeping your data volumes |
 | `/ory-agent-plugin:temporal-up` | Starts a local Temporal dev server for the `ory-temporal-worker` scaffold |
+| `/ory-agent-plugin:update` | Updates the Ory plugin to its latest release, keeping your configuration |
 
 The local stack runs entirely on your laptop: Ory APIs at `http://localhost:4000`, a login UI on `:4455` (not `:3000`, to dodge Next.js port clashes), and the Ory Console on `:4100`.
 
