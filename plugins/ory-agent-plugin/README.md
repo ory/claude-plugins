@@ -129,9 +129,9 @@ npx -y -p @ory/claude-code ory-claude configure \
 
 **There is nothing else for you to create.** The sign-in client, permission model, native-tool blocks, MCP server access, and observe/enforce posture are provisioned in the Console by someone with project access. At session start the plugin loads or enrolls Claude's Talos runtime credential in the OS credential store; tool paths only read it. Installing needs no workspace privilege.
 
-Sign-in runs at the start of every session and never blocks — a declined, skipped, or timed-out login simply leaves that session without a user identity.
+When a session needs a user identity, the plugin starts sign-in. In OpenCode this happens on your first prompt. If sign-in fails or times out, the session continues without a user identity.
 
-Settings are saved to `~/.config/ory-agent-plugins/config.json` and shared across all your Ory agent plugins; environment variables win when both are set. Running headless with an OAuth2 access token already? Set `ORY_USER_OAUTH2_TOKEN` and the browser step is skipped entirely.
+A project URL configured with this plugin applies only to this coding tool. Configure each tool explicitly, including after upgrading from a shared configuration. Tools connected to the same project and OAuth client reuse your sign-in. Each enrolls its own agent. Environment variables take precedence. Running headless with an OAuth2 access token already? Set `ORY_USER_OAUTH2_TOKEN` and the browser step is skipped entirely.
 <!-- END GENERATED connect -->
 
 ## Commands
